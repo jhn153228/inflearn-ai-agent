@@ -1,0 +1,26 @@
+# python ignore file
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+
+.env
+
+# pycharm
+.idea/
+*.iml
+*.iws
+out/
+*.ipr

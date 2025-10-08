@@ -1,0 +1,33 @@
+repos:
+  # ─────────────────────────────────────────────
+  # ✅ 기본 코드 위생 검사 (공식 pre-commit-hooks)
+  # ─────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: debug-statements
+
+  # ─────────────────────────────────────────────
+  # ✅ Ruff — 코드 린트 & 자동 수정
+  # ─────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.4
+    hooks:
+      - id: ruff
+        args: [--fix, --config=pyproject.toml]
+
+  # ─────────────────────────────────────────────
+  # ✅ Black — 코드 포매터
+  # ─────────────────────────────────────────────
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+        args: [--config=pyproject.toml]

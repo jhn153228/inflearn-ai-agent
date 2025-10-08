@@ -1,0 +1,48 @@
+[project]
+name = "agent-a-to-z"
+version = "0.1.0"
+description = "탄탄한 AI 에이전트 A to Z"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "crewai[tools]>=0.177.0",
+    "dotenv>=0.9.9",
+    "python-telegram-bot>=22.3",
+    "firecrawl-py>=3.4.0",
+    "langgraph>=0.6.7",
+    "langchain-openai>=0.2.14",
+    "langchain-community>=0.3.29",
+]
+
+[dependency-groups]
+dev = [
+    "black>=24.4.0",
+    "pre-commit>=4.3.0",
+    "ruff>=0.9.4",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+skip-string-normalization = true
+include = '\.pyi?$'
+exclude = '''
+(
+    /(
+        \.git
+        | \.mypy_cache
+        | \.ruff_cache
+        | \.venv
+        | build
+        | dist
+        | migrations
+    )/
+)
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "I"]
+ignore = ["E501"]
+fix = true
